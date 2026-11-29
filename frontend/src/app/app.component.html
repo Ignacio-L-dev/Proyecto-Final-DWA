@@ -1,0 +1,18 @@
+<app-header></app-header>
+
+<main class="container my-4">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <app-lista-cursos
+        [cursos]="cursos"
+        (eliminar)="eliminarCurso($event)"
+        (cambiarEstado)="cambiarEstado($event)">
+      </app-lista-cursos>
+    </div>
+    <div class="col-lg-4">
+      <app-formulario-curso (guardar)="agregarCurso($event)"></app-formulario-curso>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

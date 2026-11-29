@@ -1,0 +1,30 @@
+{
+  "info": {
+    "name": "Gestion de Cursos API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5000" }],
+  "item": [
+    { "name": "GET todos los cursos", "request": { "method": "GET", "url": "{{baseUrl}}/api/cursos" } },
+    { "name": "GET curso por id", "request": { "method": "GET", "url": "{{baseUrl}}/api/cursos/1" } },
+    {
+      "name": "POST nuevo curso",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Redes de Computadoras\",\n  \"docente\": \"Ing. Ana Torres\",\n  \"activo\": true\n}" },
+        "url": "{{baseUrl}}/api/cursos"
+      }
+    },
+    {
+      "name": "PUT actualizar curso",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Bases de Datos Avanzadas\",\n  \"docente\": \"Ing. Laura Vera\",\n  \"activo\": false\n}" },
+        "url": "{{baseUrl}}/api/cursos/2"
+      }
+    },
+    { "name": "DELETE eliminar curso", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/cursos/3" } }
+  ]
+}

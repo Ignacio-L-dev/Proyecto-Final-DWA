@@ -1,0 +1,30 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-white">
+    <h2 class="h5 mb-0">Registrar nuevo curso</h2>
+  </div>
+  <div class="card-body">
+    <div *ngIf="mostrarError" class="alert alert-danger py-2">
+      Debes ingresar el nombre del curso y el docente.
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="nombre">Nombre del curso</label>
+      <input id="nombre" type="text" class="form-control" [(ngModel)]="nombre" placeholder="Ej: Redes de Computadoras">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="docente">Docente</label>
+      <input id="docente" type="text" class="form-control" [(ngModel)]="docente" placeholder="Ej: Ing. Ana Torres">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="estado">Estado</label>
+      <select id="estado" class="form-select" [(ngModel)]="activo">
+        <option [ngValue]="true">Activo</option>
+        <option [ngValue]="false">Inactivo</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary w-100" (click)="onGuardar()">Guardar curso</button>
+  </div>
+</div>
